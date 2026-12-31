@@ -1,0 +1,36 @@
+{
+  "name": "k6-performance",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Performance tests with k6 and TypeScript, with goals that come from the user",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "npm run smoke",
+    "smoke": "k6 run tests/smoke.ts",
+    "load": "k6 run --out web-dashboard=export=reports/load.html tests/load.ts",
+    "stress": "k6 run --out web-dashboard=export=reports/stress.html tests/stress.ts",
+    "spike": "k6 run --out web-dashboard=export=reports/spike.html tests/spike.ts",
+    "soak": "k6 run --out web-dashboard=export=reports/soak.html tests/soak.ts",
+    "unit": "node --test \"unit/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate": "npm run format:check && npm run lint && npm run typecheck && npm run unit",
+    "quality-gate": "npm run validate && npm run smoke"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/k6": "2.4.1",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0"
+  }
+}

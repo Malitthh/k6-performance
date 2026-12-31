@@ -1,0 +1,6 @@
+node_modules/
+.env
+
+# Reports of the test runs
+reports/*
+!reports/.gitkeep

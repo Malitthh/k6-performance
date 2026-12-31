@@ -1,0 +1,33 @@
+name: k6 smoke test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Only the smoke test runs here. The other tests send more traffic to a shared site, so a person starts them.
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: 2.4.0
+      - run: npm ci
+      - run: npm run quality-gate
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: k6-smoke-report
+          path: reports/
+          retention-days: 14
